@@ -1,7 +1,5 @@
 package pget
 
-import "github.com/pkg/errors"
-
 type causer interface {
 	Cause() error
 }
@@ -10,33 +8,16 @@ type ignore struct {
 	err error
 }
 
-func makeIgnoreErr() ignore {
-	return ignore{
-		err: errors.New("this is ignore message"),
-	}
-}
+func makeIgnoreErr() ignore { _ = "STUB: not implemented"; return *new(ignore) }
 
 // Error for options: version, usage
-func (i ignore) Error() string {
-	return i.err.Error()
-}
+func (i ignore) Error() string { _ = "STUB: not implemented"; return "" }
 
 func (i ignore) Cause() error {
-	return i.err
-}
+	_ = "STUB: not implemented"
 
-// errTop get important message from wrapped error message
-func errTop(err error) error {
-	for e := err; e != nil; {
-		switch e.(type) {
-		case ignore:
-			return nil
-		case causer:
-			e = e.(causer).Cause()
-		default:
-			return e
-		}
-	}
-
+	// errTop get important message from wrapped error message
 	return nil
 }
+
+func errTop(err error) error { _ = "STUB: not implemented"; return nil }

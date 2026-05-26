@@ -4,31 +4,13 @@ import (
 	"context"
 	"net"
 	"net/http"
-	"runtime"
-	"time"
 )
 
-func newDownloadClient(maxIdleConnsPerHost int) *http.Client {
-	tr := http.DefaultTransport.(*http.Transport).Clone()
-	dialer := newDialRateLimiter(&net.Dialer{
-		Timeout:   30 * time.Second,
-		KeepAlive: 30 * time.Second,
-	})
-	tr.DialContext = dialer.DialContext
-	tr.MaxIdleConns = 0 // no limit
-	tr.MaxIdleConnsPerHost = maxIdleConnsPerHost
-	tr.DisableCompression = true
-	return &http.Client{
-		Transport: tr,
-	}
-}
+func newDownloadClient(maxIdleConnsPerHost int) *http.Client { _ = "STUB: not implemented"; return nil }
 
-func newClient(client *http.Client) *http.Client {
-	if client == nil {
-		return http.DefaultClient
-	}
-	return client
-}
+// no limit
+
+func newClient(client *http.Client) *http.Client { _ = "STUB: not implemented"; return nil }
 
 // Prevents too many dials happening at once, because we've observed that that increases the thread
 // count in the app, to several times more than is actually necessary - presumably due to a blocking OS
@@ -42,18 +24,13 @@ type dialRateLimiter struct {
 }
 
 func newDialRateLimiter(dialer *net.Dialer) *dialRateLimiter {
+	_ = "STUB: not implemented"
 	// exact value doesn't matter too much, but too low will be too slow,
 	// and too high will reduce the beneficial effect on thread count
-	const concurrentDialsPerCpu = 10
-
-	return &dialRateLimiter{
-		dialer: dialer,
-		sem:    make(chan struct{}, concurrentDialsPerCpu*runtime.NumCPU()),
-	}
+	return nil
 }
 
 func (d *dialRateLimiter) DialContext(ctx context.Context, network, address string) (net.Conn, error) {
-	d.sem <- struct{}{}
-	defer func() { <-d.sem }()
-	return d.dialer.DialContext(ctx, network, address)
+	_ = "STUB: not implemented"
+	return *new(net.Conn), nil
 }
